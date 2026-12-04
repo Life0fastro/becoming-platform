@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>body{margin:0}[hidden]{display:none!important}</style>
+<title>Becoming</title>
+<style>
+/* layout: sticky nav, one view at a time, quote card is the focal point */
+:root{--bg:#f3f2f8;--card:#fff;--fg:#17142a;--mute:#5d5975;--line:#dcd9ea;--accent:#5b45d6;--on:#fff;--night:#1b1636;--glow:#f2c66d;--ink:#f6f3ff}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f0d1a;--card:#191629;--fg:#efedf8;--mute:#a9a5c0;--line:#2e2a45;--accent:#a998ff;--on:#16122b;--night:#231c47;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f0d1a;--card:#191629;--fg:#efedf8;--mute:#a9a5c0;--line:#2e2a45;--accent:#a998ff;--on:#16122b;--night:#231c47;color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font:16px/1.6 Inter,system-ui,sans-serif}
+main,nav{max-width:760px;margin:auto;padding-left:16px;padding-right:16px}
+nav{display:flex;flex-wrap:wrap;gap:8px;padding-block:16px;align-items:center}
+nav b{margin-right:auto;font:600 20px 'Space Grotesk',sans-serif}
+nav a{color:var(--mute);text-decoration:none;padding:4px 10px;border-radius:6px}
+nav a[aria-current]{background:var(--accent);color:var(--on)}
+main{padding-block:16px 48px}
+h1,h2{font-family:'Space Grotesk',sans-serif;text-wrap:balance;line-height:1.15}
+h1{font-size:clamp(34px,8vw,56px);margin:16px 0 8px}
+h2{font-size:21px;margin:32px 0 8px}
+p.sub{color:var(--mute);margin-top:0}
+.quote{background:var(--night);color:var(--ink);border-radius:14px;padding:40px 28px;margin:24px 0}
+.quote p{font:500 clamp(22px,5vw,30px)/1.35 'Space Grotesk',sans-serif;margin:0 0 20px}
+.quote small{color:var(--glow);display:block;margin-bottom:12px}
+button{font:inherit;background:var(--accent);color:var(--on);border:0;border-radius:6px;padding:8px 14px;cursor:pointer}
+ul.list{list-style:none;padding:0;margin:0;background:var(--card);border:1px solid var(--line);border-radius:10px}
+.list li{display:flex;gap:10px;align-items:center;padding:12px 14px;border-top:1px solid var(--line)}
+.list li:first-child{border:0}
+.list label{display:flex;gap:10px;flex:1;min-width:0;overflow-wrap:anywhere}
+.list a{color:var(--accent)}
+.del{background:none;color:var(--mute);padding:2px 6px}
+form{display:flex;gap:8px;margin:8px 0}
+input[type=text]{flex:1;min-width:0;font:inherit;padding:8px 12px;border-radius:6px;border:1px solid var(--line);background:var(--card);color:var(--fg)}
+input[type=checkbox]{accent-color:var(--accent)}
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Space+Grotesk:wght@500;600&display=swap">
+<nav><b>Becoming</b><a href="#home">Home</a><a href="#career">Career</a><a href="#mindset">Mindset</a></nav>
+<main>
+<section id="v-home">
+<h1>Your ultimate version.</h1>
+<p class="sub">Career and mindset help for young adults, one step at a time.</p>
+<div class="quote"><small>Today's quote</small><p id="q" aria-live="polite"></p><button id="next">Show another</button></div>
+<h2>Why Becoming exists</h2>
+<p>Growing up comes with big questions about work, direction and who you want to be. Becoming gives you a clear next step: get your application ready, then build the habits that keep you moving.</p>
+</section>
+<section id="v-career" hidden>
+<h1>Get hired</h1>
+<p class="sub">Tick off your CV, prepare for interviews and start applying.</p>
+<h2>CV checklist <span id="cvn"></span></h2><ul class="list" id="cv"></ul>
+<h2>Interview tips</h2>
+<ul class="list">
+<li>Read the job advert again and prepare one example for each main requirement.</li>
+<li>Answer with the situation, your task, your action and the result.</li>
+<li>Practise "Tell me about yourself" until it takes about a minute.</li>
+<li>Prepare two questions to ask the interviewer.</li>
+</ul>
+<h2>Where to look</h2>
+<ul class="list">
+<li><a href="https://www.pnet.co.za" target="_blank" rel="noopener">Pnet</a></li>
+<li><a href="https://www.careers24.com" target="_blank" rel="noopener">Careers24</a></li>
+<li><a href="https://sayouth.mobi" target="_blank" rel="noopener">SA Youth</a></li>
+<li><a href="https://www.linkedin.com/jobs" target="_blank" rel="noopener">LinkedIn Jobs</a></li>
+</ul>
+</section>
+<section id="v-mindset" hidden>
+<h1>Show up daily</h1>
+<p class="sub">Your goals and habits are saved in this browser only. Habit ticks reset each day.</p>
+<h2>Today's habits <span id="hn"></span></h2>
+<form id="hf"><input type="text" id="hi" aria-label="New habit" placeholder="Add a habit" maxlength="80" required><button>Add habit</button></form>
+<ul class="list" id="habits"></ul>
+<h2>Goals</h2>
+<form id="gf"><input type="text" id="gi" aria-label="New goal" placeholder="Add a goal" maxlength="120" required><button>Add goal</button></form>
+<ul class="list" id="goals"></ul>
+</section>
+</main>
+<script>
+const quotes=["Start before you feel ready. Readiness grows on the way.","Small steps, repeated, become who you are.","Your pace is allowed to be yours.","A rejection closes one door, not your direction.","Do today what your future self can build on.","Confidence is a receipt for the work you did.","You can be unsure and still move forward.","Discipline is keeping a promise to yourself.","Learn it badly first, then learn it well.","Becoming is a daily choice."];
+const $=id=>document.getElementById(id);
+const day=new Date().toLocaleDateString('en-CA');
+let qi=Math.floor(Date.parse(day)/864e5)%quotes.length;
+const showQ=()=>$('q').textContent=quotes[qi];
+$('next').onclick=()=>{qi=(qi+1)%quotes.length;showQ()};showQ();
+const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch{return d}};
+const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
+const cvItems=["Contact details and a professional email","Short profile aimed at the role","Education with key modules","Projects with links (GitHub, live demo)","Work or placement experience with results","Skills that match the advert","Spelling checked and saved as PDF"];
+let state={cv:load('bc-cv',cvItems.map(t=>({t,done:false}))),habits:load('bc-habits',["Learn for 30 minutes","Apply or network once","Move your body"].map(t=>({t}))),goals:load('bc-goals',[{t:"Finish my CV this week"}])};
+function draw(k){
+ const ul=$(k);ul.textContent='';
+ state[k].forEach((x,i)=>{
+  const li=document.createElement('li'),l=document.createElement('label'),c=document.createElement('input'),s=document.createElement('span');
+  c.type='checkbox';c.id=k+i;c.checked=k==='habits'?x.on===day:!!x.done;s.textContent=x.t;l.append(c,s);li.append(l);
+  c.onchange=()=>{if(k==='habits')x.on=c.checked?day:'';else x.done=c.checked;save('bc-'+k,state[k]);count()};
+  if(k!=='cv'){const b=document.createElement('button');b.className='del';b.textContent='Remove';b.onclick=()=>{state[k].splice(i,1);save('bc-'+k,state[k]);draw(k)};li.append(b)}
+  ul.append(li)});
+ count();
+}
+function count(){$('cvn').textContent=`(${state.cv.filter(x=>x.done).length}/${state.cv.length})`;$('hn').textContent=`(${state.habits.filter(x=>x.on===day).length}/${state.habits.length})`}
+for(const [f,i,k] of [['hf','hi','habits'],['gf','gi','goals']])$(f).onsubmit=e=>{e.preventDefault();const t=$(i).value.trim();if(!t)return;state[k].push({t});$(i).value='';save('bc-'+k,state[k]);draw(k)};
+['cv','habits','goals'].forEach(draw);
+function route(){const v=['career','mindset'].includes(location.hash.slice(1))?location.hash.slice(1):'home';for(const n of ['home','career','mindset']){$('v-'+n).hidden=n!==v;const a=document.querySelector(`nav a[href="#${n}"]`);n===v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')}}
+addEventListener('hashchange',route);route();
+</script>
